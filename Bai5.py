@@ -1,3 +1,17 @@
+# Client Request ➔ Kiểm tra dữ liệu (Validation) ➔ Xử lý nghiệp vụ (Logic) -> 
+# Exception Handler (Gặp lỗi) -> Hàm make_response() -> JSON Response (6 trường) -> Client.
+# Cơ chế bắt lỗi và ép cấu trúc 6 trường
+# Khi hệ thống gặp lỗi hoặc crash, Global Handler đánh chặn
+#  và dùng hàm make_response() để đồng bộ dữ liệu về cấu trúc 
+# JSON gồm: statusCode, message, data, error, timestamp, path.
+# Lỗi Validation (422): Do Client gửi sai kiểu dữ liệu (vĩ dụ: order_id là chữ). 
+# Handler lấy chi tiết lỗi cú pháp nạp vào trường error.
+# Lỗi Logic (400/404): Do code chủ động raise HTTPException (Không tìm thấy đơn hàng, hoặc đơn đã giao). 
+# Handler lấy mã lỗi và thông báo nạp vào statusCode và message.
+# Hệ thống Crash (500): Lỗi runtime không lường trước. 
+# Handler ẩn lỗi thật bằng message thân thiện, đẩy chi tiết bug vào error để debug.
+
+
 from fastapi import FastAPI, HTTPException, status, Request
 from pydantic import BaseModel
 from typing import Optional, Any
